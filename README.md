@@ -59,7 +59,7 @@ flowchart LR
 
 ### Prerequisites
 
-- Python 3.10+
+- Python 3.12+
 - [Ollama](https://ollama.com) (optional, for LLM explanations)
 
 ### Installation
@@ -78,7 +78,7 @@ The `all-MiniLM-L6-v2` model (~90 MB) downloads automatically on first use.
 | Dataset | How to obtain |
 |---|---|
 | HDFS | From the [loglizer](https://github.com/logpai/loglizer) repository, copy `data/HDFS/HDFS_100k.log_structured.csv` and `anomaly_label.csv` into `data/raw/` (the label file is expected as `HDFS_anomaly_label.csv`). |
-| BGL | Run `python src/get_bgl.py` to fetch the first 200,000 lines (~15 MB) into `data/raw/BGL_200k.log`. |
+| BGL | Run `python src/get_bgl.py` to fetch the first 200,000 lines (a ~15 MB partial download) into `data/raw/BGL_200k.log`. |
 | SSH (synthetic) | Generated automatically by `src/attack_eval.py`. |
 
 ### Run the pipeline
@@ -97,7 +97,7 @@ The `all-MiniLM-L6-v2` model (~90 MB) downloads automatically on first use.
 | Dataset | Subset | Sequences | Train (normal / anomalous) | Test (normal / anomalous) |
 |---|---|---|---|---|
 | HDFS | 104,815 lines, 25 templates | 7,940 blocks | 5,366 / 192 | 2,261 / 121 |
-| BGL | 200,000 lines (~6 days), 132 templates | 19,999 windows (size 20, step 10) | 12,962 / 1,037 | 5,962 / 38 |
+| BGL | 200,000 lines (~5 days), 132 templates | 19,999 windows (size 20, step 10) | 12,962 / 1,037 | 5,962 / 38 |
 
 Splits are chronological (first 70% train, last 30% test). Detectors are trained on normal training sequences only. HDFS labels are per block; a BGL window is anomalous if any of its lines is.
 
@@ -114,7 +114,7 @@ Complete tables are in [results/results_tables.md](results/results_tables.md).
 | BGL | Isolation Forest | 0.028 | 1.000 | 0.055 | 0.865 | 0.024 |
 | BGL | LSTM (DeepLog) | 0.064 | 1.000 | 0.119 | 0.943 | 0.056 |
 
-The HDFS LSTM reaches 0.93 precision. On BGL both models recover every anomalous window (recall 1.0) and rank them well (ROC-AUC 0.87 / 0.94). Because only 0.6% of BGL test windows are anomalous, precision and PR-AUC are low in absolute terms, so ROC-AUC is the most informative metric there.
+The HDFS LSTM reaches 0.93 precision. On BGL both models recover every anomalous window (recall 1.0) and rank them well (ROC-AUC 0.86 / 0.94). Because only 0.6% of BGL test windows are anomalous, precision and PR-AUC are low in absolute terms, so ROC-AUC is the most informative metric there.
 
 ### Semantic embeddings and cross-dataset transfer (F1 / ROC-AUC)
 
@@ -134,7 +134,7 @@ Takeaways:
 
 ### Synthetic SSH brute-force test
 
-`src/attack_eval.py` generates a labelled SSH `auth.log` (3,132 lines) with 185 injected failed-login lines: a 160-line fast burst and a 25-line slow drip from documentation-range (RFC 5737) IPs. The test split has 93 windows, 35 of which contain an attack.
+`src/attack_eval.py` generates a labelled SSH `auth.log` (3,132 lines) with 185 injected attack lines (145 failed logins and 40 connection-closed messages): a 160-line fast burst and a 25-line slow drip from documentation-range (RFC 5737) IPs. The test split has 93 windows, 35 of which contain an attack.
 
 | Model | Attack windows flagged (of 35) | Fast burst | Slow drip | False alarms (of 58) | ROC-AUC |
 |---|---|---|---|---|---|
