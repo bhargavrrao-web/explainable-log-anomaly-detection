@@ -169,6 +169,12 @@ streamlit run app.py
 - **Model comparison**: side-by-side metrics for every model and dataset.
 - **Log upload**: run the pipeline on your own log file.
 
+> **Screenshot placeholder: Explorer view**
+> TODO: add a screenshot of a flagged sequence with its severity, top contributing events and LLM explanation.
+
+> **Screenshot placeholder: Model comparison**
+> TODO: add a screenshot of the side-by-side metrics for all models and datasets.
+
 ## Configuration
 
 All paths and hyperparameters (window size, split ratio, LSTM size, top-k, thresholds, seeds) live in [config.yaml](config.yaml). Random seeds are fixed to 42.
