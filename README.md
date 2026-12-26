@@ -5,7 +5,7 @@ An end-to-end pipeline that turns raw system logs into ranked, human-readable se
 ## Key results
 
 - **HDFS (in-dataset):** F1 0.619 for the LSTM vs 0.189 for Isolation Forest (precision 0.933 vs 0.196).
-- **BGL (in-dataset):** recall 1.0 for both models, with ROC-AUC 0.865 (Isolation Forest) and 0.943 (LSTM).
+- **BGL (in-dataset):** recall 1.0 for both models, with precision 0.028 (Isolation Forest) and 0.064 (LSTM) and ROC-AUC 0.865 and 0.943 respectively. Precision is low because only 0.6% of test windows are anomalous.
 - **Synthetic SSH brute-force test:** EmbIForest trained on SSH-normal traffic flagged 28 of 35 attack windows with 9 false alarms; EmbLSTM flagged 17 of 35 with 0.
 
 ## Highlights
