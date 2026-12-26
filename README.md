@@ -208,3 +208,7 @@ The SSH attack data in this repository is synthetic. If you extend the project w
 - Evaluation on the full HDFS and BGL datasets
 - Multi-seed runs with confidence intervals
 - Real attack traffic from an isolated lab environment
+
+## License
+
+Released under the [MIT License](LICENSE).
