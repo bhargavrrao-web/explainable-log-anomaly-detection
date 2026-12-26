@@ -185,6 +185,15 @@ All paths and hyperparameters (window size, split ratio, LSTM size, top-k, thres
 
 The SSH attack data in this repository is synthetic. If you extend the project with real attack simulation (for example with `hydra`), run it only against systems you own, in an isolated environment.
 
+## Limitations
+
+- **Partial datasets:** HDFS is a 104,815-line slice and BGL the first 200,000 lines, not the full datasets.
+- **Few BGL anomalies in test:** there are only 38 anomalous windows, so precision and F1 are unstable there.
+- **Single seed:** results come from one seed, with no confidence intervals.
+- **Synthetic SSH log:** those results show that the pipeline works, not real-world detection performance.
+- **Cross-dataset transfer:** results are mixed and depend on the direction of transfer.
+- **LLM explanations:** they come from a 1B local model and can be wrong.
+
 ## Roadmap
 
 - Transformer-based sequence model
