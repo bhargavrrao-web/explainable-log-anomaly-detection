@@ -148,6 +148,8 @@ Takeaways:
 | EmbIForest trained on SSH-normal | 28 | 17/18 | 11/17 | 9 | 0.898 |
 | EmbIForest trained on HDFS | 7 | 1/18 | 6/17 | 0 | 0.800 |
 | EmbIForest trained on BGL | 18 | 15/18 | 3/17 | 7 | 0.841 |
+| EmbLSTM trained on HDFS | 0 | 0/18 | 0/17 | 1 | 0.340 |
+| EmbLSTM trained on BGL | 0 | 0/18 | 0/17 | 0 | 0.203 |
 
 Models trained on the SSH log's own normal traffic catch the fast burst, and the EmbIForest also catches most of the slow drip. The HDFS- and BGL-trained models are included to show how transfer to an unrelated log type behaves; their scores are not a measure of detection ability on SSH.
 
