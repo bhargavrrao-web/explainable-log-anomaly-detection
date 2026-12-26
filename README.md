@@ -2,6 +2,12 @@
 
 An end-to-end pipeline that turns raw system logs into ranked, human-readable security alerts. It parses logs into templates, builds event sequences, scores them with classical and deep-learning anomaly detectors, and explains every alert with event-level attribution and a local LLM, all behind an interactive Streamlit dashboard.
 
+## Key results
+
+- **HDFS (in-dataset):** F1 0.619 for the LSTM vs 0.189 for Isolation Forest (precision 0.933 vs 0.196).
+- **BGL (in-dataset):** recall 1.0 for both models, with ROC-AUC 0.865 (Isolation Forest) and 0.943 (LSTM).
+- **Synthetic SSH brute-force test:** EmbIForest trained on SSH-normal traffic flagged 28 of 35 attack windows with 9 false alarms; EmbLSTM flagged 17 of 35 with 0.
+
 ## Highlights
 
 - **Template mining** with Drain: unstructured logs become structured event sequences.
